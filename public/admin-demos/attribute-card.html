@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AICAD — компактная карточка атрибута</title>
+  <style>:root{font-family:"Segoe UI",Arial,sans-serif;color:#172b4d;background:#fff;font-size:13px;--blue:#155dfc;--muted:#526179;--line:#e8edf4;--cell-height:26px}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{min-height:30px;padding:4px 11px;background:white;border:1px solid #d2dae6;border-radius:7px;cursor:pointer}button:hover{background:#edf3ff;border-color:#8faeea}button:disabled{cursor:default;color:#64748b;background:#f3f6fa;border-color:#e4eaf2}button.primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:500}button.primary:hover{background:#124bcd}button.primary:disabled{background:#e5edfc;color:#526179;border-color:#d5e1f7}:focus-visible{outline:2px solid #155dfc;outline-offset:2px}input,select,textarea{width:100%;min-width:0;background:white}input::placeholder,textarea::placeholder{color:#64748b}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip{position:absolute;left:10px;top:-50px;z-index:20;background:#fff;padding:8px}.skip:focus{top:4px}.topbar{height:38px;padding:0 18px;display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line)}.brand{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}.brand-mark{width:17px;height:17px;border-radius:4px;transform:rotate(-10deg);background:#2563eb;box-shadow:inset -6px -6px #18a7bd}.top-context{font-size:12px;color:#2458ab}.prototype-label{margin-left:auto;color:var(--muted);font-size:11px}.breadcrumb{min-height:33px;padding:5px 18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;border-bottom:1px solid var(--line)}.breadcrumb>[aria-hidden]{color:#77869b}.badge{display:inline-block;background:#f0f3f8;color:#526179;font-size:11px;border-radius:5px;padding:2px 6px}.layout{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:calc(100vh - 71px);max-width:1920px;margin:auto}.layout.list-hidden{grid-template-columns:minmax(0,1fr)}.sidebar{padding:14px 9px;background:#f8fafc;border-right:1px solid var(--line)}.sidebar[hidden]{display:none}.side-heading{display:flex;justify-content:space-between;align-items:center;margin:0 6px 11px;font-size:13px}.side-heading>span{font-size:11px;color:var(--muted)}.sidebar input{height:32px;border:1px solid #c3cedd;border-radius:7px;background:white;padding:5px 9px;font-size:12px}.list-caption{font-size:11px;color:var(--muted);margin:14px 6px 7px}.attribute-list{display:grid;gap:3px}.attribute-item{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start;line-height:1.4;border:1px solid transparent;background:transparent;padding:7px;border-radius:7px}.attribute-item[aria-current="true"]{background:#eaf1ff;color:#174da9;border-color:#e0eafa;box-shadow:inset 2px 0 #2563eb}.attribute-item:hover{background:#eef3fb}.item-type{font-size:10px;line-height:18px;min-width:20px;color:#526887;font-weight:500;text-align:center}.item-name{flex:1;font-size:12px;overflow-wrap:anywhere}.draft-dot{width:6px;height:6px;border-radius:50%;background:#a35800;flex:none;margin-top:6px}main{min-width:0;padding:0 22px 8px;background:white}.editor-heading{display:flex;gap:14px;align-items:center;min-height:43px;padding:7px 0;position:sticky;top:0;background:white;z-index:5}.heading-text{flex:1;min-width:0}h1{font-size:18px;font-weight:600;line-height:1.35;margin:0;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:none}.actions button{font-size:12px}#list-toggle{border-color:transparent;color:#526179}#cancel{border-color:transparent}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:11px;color:#526179;margin:0 0 3px;min-height:23px}.type-badge{background:#edf3ff;color:#2154a3}.sheet-scroll{max-width:1080px;overflow:auto;border:0;border-radius:0}.property-table{width:100%;min-width:560px;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.4}.property-col{width:290px}.property-table th,.property-table td{padding:0;vertical-align:middle;border:0;overflow-wrap:anywhere}.property-table th[scope=row]{width:290px;font-weight:400;color:#42516a;text-align:left;padding:3px 12px 3px 10px}.property-table tr:not(.section-row):not(.summary-row)>*{border-bottom:1px solid #edf1f6}.property-table tbody tr:last-child>*{border-bottom:0}.section-row td{padding:9px 0 3px;text-align:left}.section-row h2{font-size:12px;line-height:18px;font-weight:600;display:flex;align-items:center;gap:7px;margin:0;color:#1f365a}.section-row h2::before{content:"";width:3px;height:12px;background:#7ea5ee;border-radius:3px}.property-table tbody:first-of-type .section-row td{padding-top:5px}.property-table tbody tr:hover:not(.section-row):not(.summary-row){background:#f7faff}.property-table tr:focus-within th[scope=row]{color:#174da9;background:#f3f7ff}.property-table input,.property-table select,.property-table textarea{display:block;width:100%;min-width:0;min-height:var(--cell-height);height:var(--cell-height);border:1px solid transparent;border-radius:5px;background:transparent;padding:3px 9px;line-height:18px;box-shadow:none;margin:0;font:inherit}.property-table input:hover,.property-table select:hover,.property-table textarea:hover{border-color:#c1cede;background:#fcfdff}.property-table input:focus,.property-table select:focus,.property-table textarea:focus{border-color:var(--blue);background:white;outline:2px solid #dce8ff;outline-offset:0}.property-table .required{color:#b42318}.property-table textarea{white-space:nowrap;overflow:hidden;resize:none}.property-table textarea:focus{white-space:pre-wrap;overflow:auto;height:80px;resize:vertical}.input-group{display:flex;align-items:stretch;gap:4px;min-width:0}.input-group>input,.input-group>textarea{flex:1;min-width:0}.locale-button{min-height:var(--cell-height);width:31px;flex:none;border:1px solid transparent;border-radius:5px;padding:0;font-size:10px;color:#526179;background:transparent}.locale-button:hover{background:#edf3ff;border-color:#c1d2f1}.readonly{display:block;min-height:var(--cell-height);padding:4px 10px;line-height:18px;color:#526179}.fixed-cell{background:transparent}#code{font-family:Consolas,"Courier New",monospace!important;font-size:12px}.summary-row>td{padding:6px 10px 3px;background:#f8fafc;border-radius:6px}.flag-list{margin:0;display:grid;grid-template-columns:1fr .8fr 1.8fr;gap:4px 20px}.flag-list.two-columns{grid-template-columns:1fr 1.2fr}.flag-list>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:21px}.flag-list dt{color:#526179;font-size:11px;line-height:1.35}.flag-list dd{margin:0;color:#526179;font-size:11px;white-space:nowrap}.flag-list dd.is-yes{color:#315176}.flag-list dd.is-yes::before{content:"";display:inline-block;width:4px;height:4px;background:#507fbf;border-radius:50%;vertical-align:middle;margin-right:5px}.read-hint{display:block;font-size:10px;color:#526179;margin-top:3px}.sheet-footer{max-width:1080px;min-height:27px;border-top:1px solid #e8edf4;margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 0;color:#526179;font-size:11px}.sheet-footer p{flex:1;min-width:100px;margin:0;line-height:1.4}.key-hint{margin-left:auto;font-size:10px}.prototype-note{font-size:10px;color:#526179;margin:3px 0 0;line-height:1.5}#status.error{color:#b42318}.property-table input[aria-invalid=true]{border-color:#b42318;background:#fff9f8}dialog{border:1px solid #c4d0e1;border-radius:12px;padding:24px;width:min(500px,calc(100% - 32px));color:#172b4d;box-shadow:0 14px 50px #172b4d20}dialog::backdrop{background:#172b4d35}dialog h2{font-size:17px;margin:0}dialog p{color:#526179;font-size:12px}dialog label{display:block;margin:16px 0 6px;font-size:13px}dialog textarea{border:1px solid #94a5bc;border-radius:7px;min-height:70px;padding:7px;line-height:1.5;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:20px}
+@media(max-width:1100px){main{padding-left:15px;padding-right:15px}.layout{grid-template-columns:200px minmax(0,1fr)}.property-col,.property-table th[scope=row]{width:250px}.editor-heading{gap:6px;flex-wrap:wrap}.heading-text{flex-basis:100%}.flag-list{grid-template-columns:1fr}.flag-list.two-columns{grid-template-columns:1fr}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:12px}.attribute-list{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 12px;gap:12px}.top-context{display:none}.breadcrumb{padding:5px 12px}main{padding:0 12px 8px}.actions{gap:4px;width:100%}.actions button{font-size:11px;padding:4px 7px}.meta{gap:8px}.sheet-scroll{max-width:100%}.key-hint{margin-left:0}.property-table{min-width:560px}}
+@media(pointer:coarse){:root{--cell-height:44px}button,.actions button,.locale-button{min-height:44px}.locale-button{width:44px}.property-table input,.property-table select,.property-table textarea,#code{font-size:16px}.sidebar input{height:44px;font-size:16px}.property-table{font-size:14px}.property-table textarea:focus{height:110px}.flag-list>div{min-height:32px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.toggle-value{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;min-height:18px;color:#425674;font-size:11px;white-space:nowrap}
+.property-table input.mini-switch{appearance:none;-webkit-appearance:none;position:relative;display:inline-block;flex:none;width:28px;min-width:28px;height:16px;min-height:16px;padding:0;margin:0;border:0;border-radius:999px;background:#dfe5ee;box-shadow:none;cursor:default;opacity:1;vertical-align:middle}
+.property-table input.mini-switch:checked{background:#4d63ff}
+.property-table input.mini-switch::after{content:"";position:absolute;width:14px;height:14px;top:1px;left:1px;border-radius:50%;background:white;box-shadow:0 1px 2px #172b4d20}
+.property-table input.mini-switch:checked::after{transform:translateX(12px)}
+.property-table input.mini-switch:hover{border:0;box-shadow:none}
+
+/* Единая вертикальная компоновка признаков на любой ширине. */
+.flag-list,.flag-list.two-columns{grid-template-columns:minmax(0,1fr);row-gap:2px}
+.property-table tr:not(.section-row):not(.summary-row)>*{border-bottom-color:#cbd9ec}
+.summary-row>td{border-top:1px solid #d4e0f0;border-bottom:1px solid #d4e0f0}
+.sheet-footer{border-top-color:#c1d1e8}
+
+.flag-list>div{display:grid;grid-template-columns:280px max-content;justify-content:start;column-gap:10px}
+@media(max-width:1100px){.flag-list>div{grid-template-columns:240px max-content}}
+
+.layout{grid-template-columns:360px minmax(0,1fr);gap:10px;padding:10px;background:#f3f6fb}
+.sidebar{display:flex;flex-direction:column;max-height:calc(100vh - 91px);min-height:280px;padding:7px;background:#fff;border:1px solid #dbe4f0;border-radius:10px}
+.side-heading{min-height:28px;margin:0 3px 5px;font-size:12px;gap:8px}
+.list-tools,.list-search{display:flex;align-items:center;gap:4px}.list-tools{margin-left:auto}.list-search{padding:0 0 5px;gap:5px}
+.list-icon{display:inline-flex;justify-content:center;align-items:center;min-width:26px;width:26px;min-height:26px;height:26px;border:0;border-radius:5px;background:transparent;padding:4px;color:#344661;cursor:pointer;list-style:none}
+.list-icon::-webkit-details-marker{display:none}.list-icon:hover{background:#f0f4fa}.list-icon svg,.search-shell svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.search-shell{display:flex;align-items:center;flex:1;min-width:0;gap:6px;border:1px solid #d6e0ef;border-radius:8px;padding:0 8px;box-shadow:0 1px 2px #172b4d08;color:#62748e}
+.sidebar .search-shell input{height:29px;border:0;border-radius:0;background:transparent;padding:3px 0;font-size:12px}
+.search-shell:focus-within{outline:2px solid #dce8ff;border-color:#7ba2e5}.search-shell input:focus-visible{outline:0}
+.attribute-list{display:flex;flex-direction:column;gap:0;overflow-y:auto;min-height:0;padding:1px 2px;scrollbar-width:thin;scrollbar-color:#9da6b3 transparent}
+.attribute-item{flex:none;min-height:27px;align-items:center;border:0;border-radius:5px;padding:5px 6px;gap:8px}
+.attribute-item[aria-current=true]{background:#eff4fb;color:#155dfc;box-shadow:none;border:0}.attribute-item .item-name{font-size:11px;line-height:17px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.list-badges{display:inline-flex;align-items:center;gap:5px;color:#65738a;font-size:9px;white-space:nowrap;flex:none}.list-dot{width:7px;height:7px;background:#7a7a7a;border-radius:50%;display:inline-block;margin-left:2px}
+.list-popover{position:relative;flex:none}.list-options{position:absolute;right:0;top:30px;z-index:10;min-width:210px;padding:8px;border:1px solid #d6e0ef;border-radius:8px;background:white;box-shadow:0 5px 18px #172b4d18}
+.list-options label{display:flex;align-items:center;gap:7px;padding:6px;font-size:12px;white-space:nowrap}.list-options input{width:15px;height:15px;margin:0;accent-color:#155dfc}
+main{border-radius:10px;border:1px solid #dbe4f0}#status.error{font-size:12px;margin:8px 0}
+@media(max-width:1100px){.layout{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:700px){.layout{grid-template-columns:1fr;padding:7px;gap:7px}.sidebar{max-height:260px;min-height:180px}.attribute-list{display:flex}.list-options{min-width:190px}main{padding-left:10px;padding-right:10px}}
+@media(pointer:coarse){.list-icon{min-height:44px;min-width:44px}.attribute-item{min-height:44px}.sidebar .search-shell input{height:44px;font-size:16px}}
+
+.list-badges{color:#526179}.list-badges::before{content:attr(data-badges)}
+
+.section-row h2{background:#eaf1fc;border:1px solid #d3e0f3;border-radius:5px;padding:3px 9px;min-height:26px;color:#24497d}
+.section-row h2::before{background:#5e8ce0}
+
+</style>
+  <style>.columns-picker{position:relative;margin-left:auto;font-size:12px;z-index:8}.columns-picker>summary{list-style:none;cursor:pointer;background:white;border:1px solid #c9d7eb;border-radius:6px;padding:5px 9px;color:#24497d;min-height:29px}.columns-picker>summary::-webkit-details-marker{display:none}.columns-picker[open]>summary{background:#edf3ff;border-color:#8baee8}.columns-menu{position:absolute;right:0;top:35px;width:310px;max-width:calc(100vw - 32px);padding:12px;background:white;border:1px solid #c6d6ed;border-radius:8px;box-shadow:0 8px 24px #172b4d1c;color:#344661}.columns-menu>strong{display:block;font-size:12px;margin-bottom:7px}.column-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}.column-option label{display:flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere}.column-option input{width:14px;height:14px;accent-color:#155dfc;flex:none}.column-option>div{display:flex;gap:3px;flex:none}.column-option button{font-size:12px;min-width:25px;min-height:25px;padding:1px 5px}.custom-column-label{display:block;font-size:11px;margin:10px 0 5px;padding-top:9px;border-top:1px solid #dce5f2}.add-column{display:flex;gap:5px}.add-column input{min-width:0;height:30px;border:1px solid #b5c7df;border-radius:4px;padding:4px 6px;font-size:12px}.add-column button,#reset-columns{font-size:11px;padding:4px 7px;min-height:30px}#column-message{font-size:11px;line-height:1.5;min-height:0;margin:5px 0}.column-configured th[scope=row]{width:auto}.column-configured #table-head{position:static;clip:auto;white-space:normal}.column-configured thead th{position:relative;text-align:left;background:#eaf0f8;color:#344f78;font-size:12px;font-weight:500;padding:0;border-bottom:1px solid #b8cbe5;border-right:1px solid #d4e0ef;height:31px}.column-title{display:flex;align-items:center;gap:4px;padding-right:10px;min-height:30px;overflow-wrap:anywhere}.column-grip{font-size:16px;color:#6e85a7;background:transparent;border:0;border-radius:0;padding:0 4px;min-width:25px;min-height:27px;cursor:grab}.column-grip:hover{background:#dce8fa}.column-resize{position:absolute;top:2px;bottom:2px;right:-4px;width:9px;z-index:2;cursor:col-resize;touch-action:none}.column-resize::before{content:"";position:absolute;top:3px;bottom:3px;left:4px;width:2px;background:#9cb4d4;border-radius:2px}.column-resize:hover::before,.column-resize:focus-visible::before{background:#155dfc}.column-metadata{display:block;padding:4px 9px;color:#526179;font-size:11px;line-height:18px}.column-configured .column-extra{vertical-align:middle}.resizing-columns{cursor:col-resize;user-select:none}.resizing-columns *{cursor:col-resize!important}.column-configured .fixed-cell .readonly{min-height:26px}.sheet-scroll{max-width:100%}.column-configured .section-row td{padding:7px 0 3px}.column-configured tbody:first-of-type .section-row td{padding-top:5px}
+@media(pointer:coarse){.column-option{min-height:44px}.column-option button,.column-grip,.columns-picker>summary{min-height:44px}.column-resize{width:16px;right:-8px}.column-resize::before{left:7px}}
+
+.column-title{padding-left:12px}.column-resize{width:24px;right:-12px}.column-resize::before{left:11px}
+
+.column-header-strip{display:flex;width:max-content}
+.column-header-strip [data-header-column]{position:relative;flex:none;min-height:31px;background:#eaf0f8;color:#344f78;font-size:12px;font-weight:500;border-bottom:1px solid #b8cbe5;border-right:1px solid #d4e0ef}
+
+.columns-menu {
+  max-height: min(520px, 68dvh);
+  overflow: auto;
+}
+
+.table-appearance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid #dce5f2;
+}
+
+.table-appearance legend {
+  margin-bottom: 7px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.table-appearance output {
+  color: #526179;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-appearance input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: #0673e5;
+  cursor: pointer;
+}
+
+.table-appearance-enabled {
+  --table-row-space: 26px;
+  --table-touch-min: 0px;
+  --table-row-padding: clamp(0px, calc((var(--table-row-space) - 10px) / 5), 3px);
+  --table-row-height: max(var(--table-row-space), var(--table-touch-min), calc(1.4em + 2 * var(--table-row-padding) + 2px));
+  --table-font-size: 1rem;
+}
+
+.table-appearance-enabled .column-configured,
+.table-appearance-enabled #table-head [data-header-column],
+.table-appearance-enabled .section-row h2,
+.table-appearance-enabled .property-section > h2 {
+  font-size: var(--table-font-size);
+  line-height: 1.4;
+}
+
+.table-appearance-enabled .column-configured tbody tr:not(.section-row) {
+  height: var(--table-row-height);
+}
+
+.table-appearance-enabled .column-configured :is(input:not(.mini-switch), select, textarea, .readonly, .switch-control, .locale-button) {
+  min-height: var(--table-row-height);
+}
+
+.table-appearance-enabled .column-configured :is(th[scope="row"], input:not(.mini-switch), select, textarea, .readonly, .column-metadata, .switch-control) {
+  padding-block: var(--table-row-padding);
+}
+
+.table-appearance-enabled .column-configured .locale-button {
+  font-size: min(10px, var(--table-font-size));
+}
+
+.table-appearance-enabled .column-configured :is(input:not(.mini-switch), select, textarea:not(:focus)) {
+  height: var(--table-row-height);
+}
+
+.table-appearance-enabled .column-configured :is(input:not(.mini-switch), select, textarea),
+.table-appearance-enabled .column-configured :is(.readonly, .column-metadata, .toggle-value, .switch-control > span, #code) {
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+@media (pointer: coarse) {
+  .table-appearance-enabled { --table-touch-min: 44px; }
+  .table-appearance input[type="range"] { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#editor">К редактированию</a>
+  <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>AICAD</div><span class="top-context">Модели данных</span><span class="prototype-label">Прототип редизайна</span></header>
+  <div class="breadcrumb">FTT-242 DEMO <span aria-hidden="true">/</span> Общие атрибуты <span class="badge">Черновик</span></div>
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Выбор атрибута">
+      <div class="side-heading"><strong>Общие атрибуты</strong><div class="list-tools"><button type="button" id="refresh-list" class="list-icon" aria-label="Обновить список"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.5 8a7 7 0 0 1 11.6-3L20 8M4 16l2.9 3A7 7 0 0 0 18.5 16"/></svg></button><details class="list-popover"><summary class="list-icon" aria-label="Настройки списка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></summary><div class="list-options"><label><input id="only-drafts" type="checkbox">Только изменённые</label></div></details></div></div>
+      <div class="list-search"><div class="search-shell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><label class="sr-only" for="search">Найти атрибут</label><input id="search" type="search" placeholder="Поиск" autocomplete="off"></div><details class="list-popover"><summary class="list-icon" aria-label="Фильтр списка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></summary><div class="list-options"><label><input id="filter-business" type="checkbox">Бизнес-атрибуты (B)</label><label><input id="filter-system" type="checkbox">Системные атрибуты (S)</label></div></details></div>
+      <div id="attribute-list" class="attribute-list"></div>
+      <p id="no-results" hidden>Атрибуты не найдены. Измените запрос.</p>
+    </aside>
+    <main id="editor">
+      <form id="attribute-form">
+        <div class="editor-heading"><div class="heading-text"><h1 id="attribute-title"></h1></div><div class="actions"><button id="list-toggle" type="button" aria-expanded="true" aria-controls="sidebar">Скрыть список</button><button type="button" id="cancel">Отменить изменения</button><button type="submit" id="save" class="primary" disabled>Сохранить</button></div></div>
+        <div class="meta"><span class="badge type-badge" id="type-badge"></span><span>Создан 02.11.2026, 12:14</span><span id="edit-state">Нет изменений</span><details class="columns-picker" id="columns-picker"><summary>▥ Столбцы</summary><div class="columns-menu"><strong>Столбцы таблицы</strong><div id="column-options"></div><label class="custom-column-label" for="new-column-name">Новый столбец</label><div class="add-column"><input id="new-column-name" type="text" placeholder="Например, комментарий…" maxlength="60"><button type="button" id="add-column">Добавить</button></div><p id="column-message" role="status" aria-live="polite"></p><button type="button" id="reset-columns">Сбросить вид</button></div></details></div>
+        <div class="sheet-scroll" role="region" aria-label="Таблица свойств атрибута" tabindex="0">
+          <table class="property-table column-configured"><caption class="sr-only">Параметры атрибута. Обязательные поля отмечены звёздочкой. Длинные текстовые поля раскрываются при фокусе.</caption><colgroup id="table-columns"></colgroup><thead id="table-head"></thead><tbody id="general-fields" aria-label="Общее"></tbody><tbody id="value-fields" aria-label="Значение"></tbody><tbody id="array-fields" aria-label="Массив"></tbody></table>
+        </div>
+        <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+  </div>
+  <dialog id="language-dialog" aria-labelledby="language-title"><form method="dialog" id="language-form"><h2 id="language-title">Значения на других языках</h2><p>Пример для двух языков в прототипе.</p><label for="language-ru">Русский</label><textarea id="language-ru" rows="3"></textarea><label for="language-en">English</label><textarea id="language-en" rows="3"></textarea><div class="dialog-actions"><button value="cancel">Отмена</button><button id="apply-language" value="apply" class="primary">Применить</button></div></form></dialog>
+  <script>function createColumnEditor({root, readValue, writeValue, describeField}) {
+const columnElement=id=>document.getElementById(id);
+const columnEsc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEFAULT_COLUMNS=[
+ {id:'parameter',label:'Параметр',width:300,min:180,visible:true,fixed:true},
+ {id:'value',label:'Значение',width:340,min:180,visible:true,fixed:true},
+ {id:'datatype',label:'Тип данных',width:170,min:120,visible:true},
+ {id:'required',label:'Обязательное',width:125,min:110,visible:false},
+ {id:'editable',label:'Редактирование',width:155,min:130,visible:false}
+];
+let tableColumns=DEFAULT_COLUMNS.map(c=>({...c})),nextCustomColumn=1;
+const originalRowCells=new WeakMap();
+const visibleColumns=()=>tableColumns.filter(c=>c.visible);
+
+const columnsPicker=columnElement('columns-picker');
+columnsPicker.querySelector('.columns-menu').insertAdjacentHTML('afterbegin', `
+ <fieldset class="table-appearance">
+  <legend>Оформление</legend>
+  <label for="table-density">Плотность строк</label>
+  <output for="table-density" aria-hidden="true"></output>
+  <input id="table-density" type="range" min="10" max="56" step="1" value="26">
+  <label for="table-text-size">Размер шрифта</label>
+  <output for="table-text-size" aria-hidden="true"></output>
+  <input id="table-text-size" type="range" min="5" max="20" step="1" value="13">
+ </fieldset>
+`);
+const densityControl=columnElement('table-density');
+const textSizeControl=columnElement('table-text-size');
+const appearanceControls=[
+ {input:densityControl,variable:'--table-row-space'},
+ {input:textSizeControl,variable:'--table-font-size'}
+].map(setting=>({...setting,output:columnsPicker.querySelector(`output[for="${setting.input.id}"]`)}));
+root.classList.add('table-appearance-enabled');
+function applyTableAppearance(){
+ for(const {input,output,variable} of appearanceControls){
+  const pixels=input.value+'px';
+  root.style.setProperty(variable,pixels);
+  output.value=pixels;
+  input.setAttribute('aria-valuetext',input.value+' пкс');
+ }
+}
+for(const {input} of appearanceControls)input.addEventListener('input',applyTableAppearance);
+applyTableAppearance();
+
+function describeRow(row){
+ let cells=originalRowCells.get(row);
+ if(cells)return cells;
+ const parameter=row.querySelector('th'),value=row.querySelector('td');
+ if(!parameter||!value)return null;
+ const label=(parameter.firstElementChild?.textContent||parameter.textContent).replace(/\*/g,'').trim();
+ const key=row.dataset.rowKey||row.dataset.property||label;
+ const control=value.querySelector('input,select,textarea');
+ const writable=!!value.querySelector('input:not(:disabled),select:not(:disabled),textarea:not(:disabled)');
+ let datatype='Строка';
+ if(value.querySelector('[role=switch]'))datatype='Логический';
+ else if(control?.tagName==='SELECT')datatype=key==='parent'?'Ссылка':'Список значений';
+ else if(control?.type==='number')datatype=control.step==='1'?'Целое число':'Десятичное число';
+ else if(['Минимум значений','Максимум значений'].includes(label))datatype='Целое число';
+ else if(label==='Тип данных')datatype='Список значений';
+ datatype=describeField?.(key,label)||datatype;
+ cells={parameter,value,key,label,datatype,writable,required:!!value.querySelector('[required]')};originalRowCells.set(row,cells);return cells;
+}
+function columnCell(column,cells){
+ if(column.id==='parameter')return cells.parameter;
+ if(column.id==='value')return cells.value;
+ const td=document.createElement('td');td.dataset.column=column.id;td.className='column-extra';
+ if(column.custom){
+  const input=document.createElement('input');input.type='text';input.name='custom-'+column.id;input.dataset.customColumn=column.id;input.dataset.customRow=cells.key;input.setAttribute('aria-label',column.label+': '+cells.label);input.placeholder='—';input.value=readValue(column.id,cells.key);td.append(input);
+ }else{
+  const span=document.createElement('span');span.className='column-metadata';span.textContent=column.id==='datatype'?cells.datatype:column.id==='required'?(cells.required?'Да':'Нет'):(cells.writable?'Доступно':'Только чтение');td.append(span);
+ }
+ return td;
+}
+function renderColumnOptions(){
+ columnElement('column-options').innerHTML=tableColumns.map((column,index)=>`<div class="column-option"><label><input type="checkbox" data-show-column="${column.id}" ${column.visible?'checked':''} ${column.fixed?'disabled':''}>${columnEsc(column.label)}</label><div><button type="button" data-column-step="${column.id}" data-direction="-1" aria-label="Столбец ${columnEsc(column.label)} влево" ${columnNeighbor(column,index,-1)<0?'disabled':''}>←</button><button type="button" data-column-step="${column.id}" data-direction="1" aria-label="Столбец ${columnEsc(column.label)} вправо" ${columnNeighbor(column,index,1)<0?'disabled':''}>→</button></div></div>`).join('');
+}
+function columnNeighbor(column,index,direction){let next=index+direction;while(next>=0&&next<tableColumns.length){if(!column.visible||tableColumns[next].visible)return next;next+=direction;}return -1;}
+function applyColumnWidths(){
+ const columns=visibleColumns();
+ const width=columns.reduce((sum,column)=>sum+column.width,0);
+ for(const table of root.querySelectorAll('.column-configured')){
+  const colgroup=table.querySelector('colgroup');
+  colgroup.innerHTML=columns.map(column=>`<col style="width:${column.width}px">`).join('');
+  table.style.width=width+'px';table.style.minWidth=width+'px';
+ }
+ for(const cell of root.querySelectorAll('.column-header-strip [data-header-column]')){
+  cell.style.width=columns.find(column=>column.id===cell.dataset.headerColumn).width+'px';
+ }
+ for(const handle of root.querySelectorAll('[data-resize-column]')){const column=tableColumns.find(c=>c.id===handle.dataset.resizeColumn);handle.setAttribute('aria-valuenow',String(column.width));handle.setAttribute('aria-valuetext',column.width+' пикселей');}
+}
+function renderColumns(){
+ const columns=visibleColumns();
+ for(const row of root.querySelectorAll('.column-configured tbody tr:not(.section-row)')){const cells=describeRow(row);if(cells)row.replaceChildren(...columns.map(column=>columnCell(column,cells)));}
+ for(const cell of root.querySelectorAll('.section-row>td'))cell.colSpan=columns.length;
+ for(const head of root.querySelectorAll('[data-column-labels]')){
+  head.innerHTML=`<tr>${columns.map(column=>`<th scope="col">${columnEsc(column.label)}</th>`).join('')}</tr>`;
+ }
+ const head=columnElement('table-head');
+ const isTableHead=head.tagName==='THEAD';
+ const cellTag=isTableHead?'th':'div';
+ const headers=columns.map(column=>`<${cellTag}${isTableHead?' scope="col"':''} data-header-column="${column.id}" draggable="true"><div class="column-title"><button type="button" class="column-grip" aria-label="Переместить столбец ${columnEsc(column.label)}" title="Перетащите или используйте стрелки на клавиатуре">⠿</button><span>${columnEsc(column.label)}</span></div><span class="column-resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Ширина столбца ${columnEsc(column.label)}" aria-valuemin="${column.min}" aria-valuemax="700" data-resize-column="${column.id}" draggable="false"></span></${cellTag}>`).join('');
+ head.innerHTML=isTableHead?`<tr>${headers}</tr>`:headers;
+ applyColumnWidths();renderColumnOptions();
+ const headerScroll=root.querySelector('[data-column-scroll]');
+ if(headerScroll)synchronizeScroll(headerScroll);
+}
+function moveColumn(id,direction){const index=tableColumns.findIndex(c=>c.id===id);if(index<0)return;const next=columnNeighbor(tableColumns[index],index,direction);if(next<0)return;const [column]=tableColumns.splice(index,1);tableColumns.splice(next,0,column);renderColumns();}
+columnElement('columns-picker').addEventListener('change',event=>{const id=event.target.dataset.showColumn;if(!id)return;tableColumns.find(c=>c.id===id).visible=event.target.checked;renderColumns();columnElement('column-options').querySelector(`[data-show-column="${id}"]`)?.focus();});
+columnElement('columns-picker').addEventListener('click',event=>{const button=event.target.closest('[data-column-step]');if(button)moveColumn(button.dataset.columnStep,Number(button.dataset.direction));});
+columnElement('add-column').addEventListener('click',()=>{
+ const input=columnElement('new-column-name'),label=input.value.trim();
+ if(!label){columnElement('column-message').textContent='Укажите название столбца.';input.focus();return;}
+ if(tableColumns.some(c=>c.label.toLocaleLowerCase('ru')===label.toLocaleLowerCase('ru'))){columnElement('column-message').textContent='Столбец с таким названием уже есть.';input.focus();return;}
+ tableColumns.push({id:'custom-'+nextCustomColumn++,label,width:200,min:140,visible:true,custom:true});input.value='';columnElement('column-message').textContent='Столбец добавлен.';renderColumns();
+});
+columnElement('new-column-name').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();columnElement('add-column').click();}});
+columnElement('reset-columns').addEventListener('click',()=>{
+ const custom=tableColumns.filter(column=>column.custom).map(column=>({...column,visible:false}));
+ tableColumns=[...DEFAULT_COLUMNS.map(column=>({...column})),...custom];
+ for(const {input} of appearanceControls)input.value=input.defaultValue;
+ applyTableAppearance();
+ renderColumns();
+ columnElement('column-message').textContent='Вид таблицы восстановлен.';
+});
+root.addEventListener('input',event=>{
+ const input=event.target;if(!input.dataset.customColumn)return;
+ writeValue(input.dataset.customColumn,input.dataset.customRow,input.value);
+});
+function synchronizeScroll(source){
+ for(const area of root.querySelectorAll('[data-column-scroll]')){
+  if(area!==source&&area.getClientRects().length&&area.scrollLeft!==source.scrollLeft)area.scrollLeft=source.scrollLeft;
+ }
+}
+root.addEventListener('scroll',event=>{if(event.target.matches?.('[data-column-scroll]'))synchronizeScroll(event.target);},true);
+let draggedColumn=null;
+columnElement('table-head').addEventListener('dragstart',event=>{const th=event.target.closest('[data-header-column]');if(!th||event.target.closest('[data-resize-column]')){event.preventDefault();return;}draggedColumn=th.dataset.headerColumn;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',draggedColumn);});
+columnElement('table-head').addEventListener('dragover',event=>{if(draggedColumn)event.preventDefault();});
+columnElement('table-head').addEventListener('drop',event=>{event.preventDefault();const target=event.target.closest('[data-header-column]');if(!target||!draggedColumn)return;const from=tableColumns.findIndex(c=>c.id===draggedColumn);const to=tableColumns.findIndex(c=>c.id===target.dataset.headerColumn);if(from>=0&&to>=0){const [column]=tableColumns.splice(from,1);tableColumns.splice(to,0,column);renderColumns();}draggedColumn=null;});
+columnElement('table-head').addEventListener('dragend',()=>draggedColumn=null);
+columnElement('table-head').addEventListener('keydown',event=>{
+ if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+ const resize=event.target.closest('[data-resize-column]');
+ if(resize){event.preventDefault();const column=tableColumns.find(c=>c.id===resize.dataset.resizeColumn);column.width=Math.min(700,Math.max(column.min,column.width+(event.key==='ArrowRight'?10:-10)));applyColumnWidths();return;}
+ const grip=event.target.closest('.column-grip');if(grip){event.preventDefault();const id=grip.closest('[data-header-column]').dataset.headerColumn;moveColumn(id,event.key==='ArrowRight'?1:-1);document.querySelector(`[data-header-column="${id}"] .column-grip`)?.focus();}
+});
+let resizing=null;
+columnElement('table-head').addEventListener('pointerdown',event=>{const handle=event.target.closest('[data-resize-column]');if(!handle)return;event.preventDefault();event.stopPropagation();const column=tableColumns.find(c=>c.id===handle.dataset.resizeColumn);resizing={column,x:event.clientX,width:column.width};handle.setPointerCapture(event.pointerId);document.body.classList.add('resizing-columns');});
+columnElement('table-head').addEventListener('pointermove',event=>{if(!resizing)return;resizing.column.width=Math.min(700,Math.max(resizing.column.min,Math.round(resizing.width+event.clientX-resizing.x)));applyColumnWidths();});
+function finishColumnResize(){resizing=null;document.body.classList.remove('resizing-columns');}
+columnElement('table-head').addEventListener('pointerup',finishColumnResize);columnElement('table-head').addEventListener('pointercancel',finishColumnResize);
+document.addEventListener('click',event=>{const picker=columnElement('columns-picker');if(!event.composedPath().includes(picker))picker.open=false;});
+columnElement('columns-picker').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();columnElement('columns-picker').open=false;columnElement('columns-picker').querySelector('summary').focus();}});
+return renderColumns;
+}
+
+const examples = [
+  {id:'decimal',name:'Высота',code:'common.height',type:'Число (десятичное)',short:'1.2',description:'Общее свойство для хранения высоты',business:true,nullable:false,default:'',precision:'4',rounding:'Вниз',roundTo:'',unit:'м'},
+  {id:'boolean',name:'Автоматическая подгонка размера под текст',code:'text.behavior.fit_text_size',type:'Булево',short:'01',description:'Признак автоматической подгонки размеров текстового блока под объем текста. При включенном значении система автоматически изменяет размеры текстового объекта в зависимости от текста.',business:false,nullable:true,default:'false'},
+  {id:'string',name:'Текст объекта',code:'text.content',type:'Строка',short:'Aa',description:'Текстовое содержимое объекта. Поддерживает многострочный ввод.',business:false,nullable:true,default:'',trim:'Без обрезки'},
+  {id:'enum',name:'Вид оборудования',code:'object.eq.function',type:'Список значений (enum)',short:'≡',description:'Определяет вид (по функции) оборудования',business:true,nullable:true,default:'',source:'Функциональные коды оборудования',display:'Значение'},
+  {id:'integer',name:'Количество подключений',code:'CONNECTIONS_COUNT',type:'Число (целое)',short:'123',description:'',business:true,nullable:false,default:''},
+  {id:'reference',name:'Класс источника отношения',code:'relation.class.source',type:'Класс',short:'↗',description:'Определяет класс источника отношения',business:false,nullable:false,default:''},
+  {id:'file',name:'Файл',code:'document.file.internal',type:'Файл внутри Системы (вложение)',short:'Ф',description:'Содержит информацию о файле, загруженном в систему',business:true,nullable:true,default:''}
+].map(item=>({...item,parent:'',hint:'',translations:{name:'',description:'',hint:''}}));
+const clone = value => JSON.parse(JSON.stringify(value));
+const baseline = Object.fromEntries(examples.map(item=>[item.id,clone(item)]));
+const drafts = clone(baseline);
+let current = 'decimal';
+const $ = id=>document.getElementById(id);
+const escapeHTML = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dirty = id=>JSON.stringify(drafts[id])!==JSON.stringify(baseline[id]);
+const announce = (text,error=false)=>{$('status').textContent=text;$('status').classList.toggle('error',error);$('status').classList.toggle('sr-only',!error)};
+const renderColumns=createColumnEditor({
+  root:$('attribute-form'),
+  readValue:(column,row)=>drafts[current].columnValues?.[column]?.[row]??'',
+  writeValue(column,row,value){
+    const values=drafts[current].columnValues??={};
+    (values[column]??={})[row]=value;
+    refreshState();
+    announce('Изменения ещё не сохранены.');
+  },
+  describeField:(_key,label)=>label==='Значение по умолчанию'&&current==='file'?'Файл':null
+});
+function row(key,label,control,required=false){return `<tr data-row-key="${key}"><th scope="row"><label for="${key}">${label}${required?' <span class="required" aria-hidden="true">*</span>':''}</label></th><td>${control}</td></tr>`}
+function input(key,label,{required=false,numeric=false,multiline=false,locale=false,placeholder='—',integer=false}={}){
+  const item=drafts[current];
+  const value=escapeHTML(item[key]);
+  const attrs=`id="${key}" name="${key}" ${required?'required':''} ${key==='code'?'autocomplete="off" spellcheck="false"':''}`;
+  const field=multiline?`<textarea ${attrs} rows="1" placeholder="${escapeHTML(placeholder)}">${value}</textarea>`:`<input ${attrs} type="${numeric?'number':'text'}" ${numeric?`step="${integer?'1':'any'}"`:''} value="${value}" placeholder="${escapeHTML(placeholder)}">`;
+  return row(key,label,`<div class="input-group">${field}${locale?`<button type="button" class="locale-button" data-language="${key}" aria-label="RU — ${label}: значения на других языках">RU<span aria-hidden="true">＋</span></button>`:''}</div>`,required);
+}
+function select(key,label,options,{required=false}={}){
+  return row(key,label,`<select id="${key}" name="${key}" ${required?'required':''}>${options.map(([value,text])=>`<option value="${escapeHTML(value)}" ${String(drafts[current][key])===String(value)?'selected':''}>${escapeHTML(text)}</option>`).join('')}</select>`,required);
+}
+function readRow(label,value){return `<tr><th scope="row">${label}</th><td class="fixed-cell"><span class="readonly">${escapeHTML(value)}</span></td></tr>`}
+function fixedRow(label,value){return {flag:label,value}}
+function toggleValue(label,value){return `<span class="toggle-value"><input class="mini-switch" type="checkbox" role="switch" aria-label="${escapeHTML(label)} — только чтение" ${value==='Да'?'checked':''} disabled><span aria-hidden="true">${escapeHTML(value)}</span></span>`}
+function booleanRow(label,value){return `<tr><th scope="row">${escapeHTML(label)}</th><td class="fixed-cell"><span class="readonly">${toggleValue(label,value)}</span></td></tr>`}
+let rowIndex=0;
+function groupRows(label,rows){
+  rowIndex+=rows.length;
+  const content=rows.map(item=>typeof item==='object'?booleanRow(item.flag,item.value):item);
+  return `<tr class="section-row"><td colspan="2"><h2>${label}</h2></td></tr>`+content.join('');
+}
+function renderList(){
+  const query=$('search').value.trim().toLocaleLowerCase('ru');
+  const visible=examples.filter(item=>`${item.name} ${item.code}`.toLocaleLowerCase('ru').includes(query)&&(!$('filter-business').checked||item.business)&&(!$('only-drafts').checked||dirty(item.id)));
+  visible.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  $('attribute-list').innerHTML=visible.map(item=>`<button type="button" class="attribute-item" data-attribute="${item.id}" aria-label="${escapeHTML(drafts[item.id].name||item.name)}" aria-current="${item.id===current?'true':'false'}"><span class="item-name">${escapeHTML(drafts[item.id].name||item.name)}</span><span class="list-badges" data-badges="${item.business?'B ':''}S" aria-hidden="true"><span class="list-dot"></span></span>${dirty(item.id)?'<span class="draft-dot" role="img" aria-label="Есть несохранённые изменения"></span>':''}</button>`).join('');
+  $('no-results').hidden=visible.length>0;
+}
+function refreshState(){
+  $('save').disabled=!dirty(current);
+  $('cancel').disabled=!dirty(current);
+  $('edit-state').textContent=dirty(current)?'Есть несохранённые изменения':'Нет изменений';
+  renderList();
+}
+function render(){
+  const item=drafts[current];
+  $('attribute-title').textContent=item.name||baseline[current].name;
+  $('type-badge').textContent=item.type;
+  rowIndex=0;
+  $('general-fields').innerHTML=groupRows('Общее',[
+    input('name','Название',{required:true,locale:true}),
+    input('code','Код',{required:true}),
+    select('parent','Группа-родитель',[['','Не выбрана'],['Атрибуты для 3D компоновщика','Атрибуты для 3D компоновщика'],['Правила автонаименования','Правила автонаименования']]),
+    input('description','Описание',{multiline:true,locale:true,placeholder:'Добавьте описание…'}),
+    input('hint','Дополнительная подсказка',{multiline:true,locale:true,placeholder:'Краткая подсказка для пользователя…'}),
+    fixedRow('Бизнес',item.business?'Да':'Нет'),
+    fixedRow('Системный','Да'),
+    fixedRow('Редактируется у абстрактного класса','Да')
+  ]);
+  $('array-fields').innerHTML=groupRows('Массив',[
+    booleanRow('Может быть массивом','Нет'),
+    readRow('Минимум значений',current==='reference'?'1':'0'),
+    readRow('Максимум значений','1')
+  ]);
+  const fields=[readRow('Тип данных',item.type)];
+  if(current==='string')fields.push(select('trim','Обрезка (trim)',[['Без обрезки','Без обрезки'],['С обеих сторон','С обеих сторон'],['Слева','Слева'],['Справа','Справа']]));
+  if(current==='enum'){
+    fields.push(select('source','Источник данных',[[item.source,item.source]],{required:true}));
+    fields.push(select('display','Свойство для отображения',[['Значение','Значение']]));
+    fields.push(select('default','Значение по умолчанию',[['','Не задано'],['пример','Демонстрационное значение']]));
+  }else if(current==='boolean'){
+    fields.push(select('default','Значение по умолчанию',[['','Не задано'],['false','False — ложь'],['true','True — истина']]));
+  }else if(current==='reference'){
+    fields.push(select('default','Значение по умолчанию',[['','Не задано'],['пример','Класс (пример)']]));
+  }else if(current==='file'){
+    fields.push(readRow('Значение по умолчанию','Файл не выбран'));
+  }else{
+    fields.push(input('default','Значение по умолчанию',{numeric:['integer','decimal'].includes(current),integer:current==='integer'}));
+  }
+  if(current==='decimal'){
+    fields.push(select('precision','Знаков после запятой',Array.from({length:11},(_,i)=>[String(i),String(i)])));
+    fields.push(select('rounding','Округление',[['Вниз','Вниз'],['Вверх','Вверх']]));
+    fields.push(select('roundTo','Округлять до знака',[['','Не задано'],['0','Целые'],['1','Десятые'],['2','Сотые'],['3','Тысячные'],['4','Десятитысячные']]));
+    fields.push(select('unit','Единица измерения',[['м','м'],['мм','мм'],['см','см']]));
+  }
+  fields.push(fixedRow('Указать единицу измерения',current==='decimal'?'Да':'Нет'),fixedRow('Константа','Нет'),fixedRow('Обязательное значение по умолчанию класса','Нет'),fixedRow('Может быть пустым',item.nullable?'Да':'Нет'));
+  $('value-fields').innerHTML=groupRows('Значение',fields);
+  renderColumns();
+  refreshState();
+}
+$('search').addEventListener('input',renderList);
+for(const key of ['filter-business','filter-system','only-drafts'])$(key).addEventListener('change',renderList);
+$('refresh-list').addEventListener('click',()=>{$('search').value='';for(const key of ['filter-business','filter-system','only-drafts'])$(key).checked=false;renderList();announce('Список обновлён. Черновики сохранены.');});
+$('attribute-list').addEventListener('click',event=>{
+  const button=event.target.closest('[data-attribute]');if(!button)return;
+  current=button.dataset.attribute;render();
+  announce(dirty(current)?'Открыт черновик. Введённые значения сохранены при переключении.':'Карточка открыта для редактирования.');
+});
+$('attribute-form').addEventListener('input',event=>{
+  const field=event.target;if(!field.name||!(field.name in drafts[current]))return;
+  drafts[current][field.name]=field.value;field.removeAttribute('aria-invalid');
+  refreshState();announce('Изменения ещё не сохранены.');
+});
+$('attribute-form').addEventListener('change',event=>{
+  const field=event.target;if(!field.name||!(field.name in drafts[current]))return;
+  drafts[current][field.name]=field.value;refreshState();announce('Изменения ещё не сохранены.');
+});
+$('attribute-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  for(const key of ['name','code']){
+    if(!drafts[current][key].trim()){
+      $(key).setAttribute('aria-invalid','true');$(key).focus();announce(`Заполните поле «${key==='name'?'Название':'Код'}».`,true);return;
+    }
+  }
+  baseline[current]=clone(drafts[current]);render();announce('Сохранено в прототипе. Данные AICAD не изменены.');
+});
+$('cancel').addEventListener('click',()=>{drafts[current]=clone(baseline[current]);render();announce('Изменения отменены. Восстановлено последнее сохранение в прототипе.');});
+$('list-toggle').addEventListener('click',()=>{
+  const hidden=!$('sidebar').hidden;$('sidebar').hidden=hidden;$('layout').classList.toggle('list-hidden',hidden);
+  $('list-toggle').textContent=hidden?'Показать список':'Скрыть список';$('list-toggle').setAttribute('aria-expanded',String(!hidden));
+});
+let languageKey=null;
+$('attribute-form').addEventListener('click',event=>{
+  const button=event.target.closest('[data-language]');if(!button)return;
+  languageKey=button.dataset.language;$('language-ru').value=drafts[current][languageKey];$('language-en').value=drafts[current].translations[languageKey];
+  $('language-title').textContent=`${{name:'Название',description:'Описание',hint:'Подсказка'}[languageKey]}: языки`;
+  $('language-dialog').showModal();
+});
+$('language-form').addEventListener('submit',event=>{
+  if(event.submitter?.value==='apply'){
+    if(languageKey==='name'&&!$('language-ru').value.trim()){event.preventDefault();$('language-ru').setCustomValidity('Укажите название на русском языке.');$('language-ru').reportValidity();return;}
+    drafts[current][languageKey]=$('language-ru').value;drafts[current].translations[languageKey]=$('language-en').value;
+    render();announce('Языковые значения добавлены в черновик.');
+  }
+});
+$('language-ru').addEventListener('input',()=> $('language-ru').setCustomValidity(''));
+window.addEventListener('beforeunload',event=>{if(Object.keys(drafts).some(dirty)){event.preventDefault();event.returnValue='';}});
+document.querySelector('.property-table').addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing||event.ctrlKey||event.altKey||event.metaKey||!event.target.matches('input'))return;
+  const controls=[...document.querySelectorAll('.property-table input,.property-table select,.property-table textarea')].filter(field=>!field.disabled);
+  const next=controls[controls.indexOf(event.target)+(event.shiftKey?-1:1)];
+  event.preventDefault();if(next){next.focus();if(next.matches('input[type=text]'))next.select();}
+});
+render();
+</script>
+</body>
+</html>
